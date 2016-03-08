@@ -3,7 +3,9 @@ import { connect } from 'react-redux';
 import { Col } from 'react-bootstrap';
 import DataMap from '../../components/Visuals/DataMap.jsx';
 import statesData from '../../data/statesData';
-class ResultLocationStoryCard extends Component {
+import StoryCard from '../../components/StoryCards/StoryCard.jsx';
+
+class ResultWhen extends Component {
 
     constructor(props, content) {
         super(props, content);
@@ -20,18 +22,25 @@ class ResultLocationStoryCard extends Component {
     }
 
     render() {
-        return (
-                <Col {...this.props}
-                      minWidth={500}
-                       className="text-center"
-                       style={ {    "fontWeight": 200} }>
-                      <h3>Where does the money come from?</h3>
-                    <p>
-                        <span>Money spent in Oregon is raised all across the country. This graphic demonstrates the magnitude of money spent in Oregon by state of origin.</span>
-                    </p>
-                    <DataMap regionData={statesData}/>
-              </Col>
+      const {donations} = this.props;
+        return (<div>
+                <StoryCard
+                  question={"When are they raising and spending?"}
+                  description={"This graph gives an idea of the timing of campaign finance activity. The slider below allows you to focus on a particular election cycle."}>
+
+                </StoryCard>
+                </div>
         );
     }
 }
-export default connect()(ResultLocationStoryCard);
+function mapStateToProps(state) {
+  const {resultData:{
+    donorData: {
+      individual, pac, business, party, unknown
+      }
+    }
+  } = state;
+  return {individual,pac,business,unknown,party};
+
+}
+export default connect(mapStateToProps)(ResultWhen);
