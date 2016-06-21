@@ -24,7 +24,11 @@ module.exports = [{
     loaders: [{
       test: /\.(js|jsx)$/,
       exclude: /node_modules/,
-      loader: 'babel'
+      loader: 'babel',
+      query:
+      {
+        presets:['react']
+      }
     }, {
       test: /\.css$/,
       loader: 'style!css?modules',
