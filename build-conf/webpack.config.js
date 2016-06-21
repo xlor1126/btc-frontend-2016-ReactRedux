@@ -9,12 +9,14 @@ module.exports = [{
     main: './src/client/main.js'
   },
   output: {
-    path: './public/resources',
-    filename: 'bundle.js'
+    path: path.join(__dirname, '../public'),
+    filename: 'bundle.js',
+    publicPath: './public/resources/'
   },
   resolve: {
     alias: {
-      portraitPath: path.resolve(__dirname, '../src/client/assets/img/portraits')
+      portraitPath: path.resolve(__dirname, '../src/client/assets/img/portraits'),
+      imgPath:path.resolve(__dirname,'../src/client/assets/img')
     }
   },
   module: {
@@ -22,7 +24,11 @@ module.exports = [{
     loaders: [{
       test: /\.(js|jsx)$/,
       exclude: /node_modules/,
-      loader: 'babel'
+      loader: 'babel',
+      query:
+      {
+        presets:['react']
+      }
     }, {
       test: /\.css$/,
       loader: 'style!css?modules',
@@ -35,11 +41,17 @@ module.exports = [{
     {
       test: /\.css$/,
       exclude: /node_modules/,
-      loader: ExtractTextPlugin.extract('style-loader!css-loader!postcss-loader')
-    }, {
-      test: /\.(eot|woff|woff2|ttf|svg|png|jpg|jpeg|gif)([\?]?.*)$/,
+      loader: 'style-loader!css-loader!postcss-loader'
+    },
+     {
+      test: /\.(eot|woff|woff2|ttf)([\?]?.*)$/,
       exclude: /node_modules/,
-      loader: 'url-loader'
+      loader: 'url-loader?limit=25000'
+    },
+    {
+      test: /\.(svg|png|jpg|jpeg|gif)([\?]?.*)$/,
+      exclude: /node_modules/,
+      loader: 'file-loader'
     }, {
       test: /\.tab$/,
       exclude: /node_modules/,
@@ -55,21 +67,21 @@ module.exports = [{
   },
   postcss: function () {
     return [precss, autoprefixer];
-  },
-  plugins: [
-    new ExtractTextPlugin('styles.css'),
-    new webpack.optimize.DedupePlugin(),
-    new webpack.optimize.OccurenceOrderPlugin(),
-    new webpack.NoErrorsPlugin(),
-    new webpack.optimize.UglifyJsPlugin({
-      compress: {
-        warnings: false
-      }
-    }),
-    new webpack.DefinePlugin({
-      'process.env': {
-        NODE_ENV: JSON.stringify("production")
-      }
-    })
-  ]
+  }
 }];
+// plugins: [
+//   new ExtractTextPlugin('styles.css'),
+//   new webpack.optimize.DedupePlugin(),
+//   new webpack.optimize.OccurenceOrderPlugin(),
+//   new webpack.NoErrorsPlugin(),
+//   new webpack.optimize.UglifyJsPlugin({
+//     compress: {
+//       warnings: false
+//     }
+// //   }),
+//   new webpack.DefinePlugin({
+//     'process.env': {
+//       NODE_ENV: JSON.stringify("production")
+//     }
+//   })
+// ]
