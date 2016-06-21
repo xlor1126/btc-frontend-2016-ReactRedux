@@ -10,8 +10,7 @@ class DonorsPage extends Component {
             <div>
                 <BTCNav />
                   <Grid  style= {{paddingTop:'3rem',fontWeight: '200px'}} fluid={ true }>
-                  <DonorPage
-                    params={this.props.params} donor_name={this.props.params.donor_name} />
+                  <h2>Donors page to come...</h2>
                   </Grid>
             </div>
             );
