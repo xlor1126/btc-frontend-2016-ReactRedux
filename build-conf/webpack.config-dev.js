@@ -18,6 +18,9 @@ module.exports = {
       imgPath:path.resolve(__dirname,'../src/client/assets/img')
     }
   },
+  plugins: [
+    new webpack.HotModuleReplacementPlugin()
+  ],
   module: {
     include: path.join(__dirname, '../src/client'),
     loaders: [{
